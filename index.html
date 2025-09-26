@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Something for You 💌</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to bottom right, #b3d9ff, #e6f2ff);
+      font-family: 'Georgia', serif;
+    }
+
+    .envelope {
+      position: relative;
+      width: 320px;
+      height: 200px;
+      background: #cce6ff;
+      border: 2px solid #99ccff;
+      border-radius: 8px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope:hover {
+      transform: scale(1.03);
+    }
+
+    /* Flap */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #b3d9ff;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transition: transform 0.6s ease;
+      transform-origin: top;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Letter */
+    .letter {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      padding: 20px;
+      box-sizing: border-box;
+      font-size: 14px;
+      line-height: 1.6;
+      transition: top 1s ease;
+      overflow-y: auto;
+    }
+
+    .envelope.open .letter {
+      top: 0;
+    }
+
+    .heart {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 24px;
+      color: #ff4d6d;
+      transition: opacity 0.6s ease;
+    }
+
+    .envelope.open .heart {
+      opacity: 0;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="heart">❤️</div>
+    <div class="letter">
+      <p>hi my love,</p>
+      <p>
+        it’s already been a year since we became friends, and i never imagined we’d come this far. 
+        i know i made things harder than they should’ve been.
+        i promise i won’t make the same mistakes from your past. i’ll try to be better every single day, because you deserve nothing less.
+      </p>
+      <p>
+        thank you for giving me a chance, baby. i promise to always choose you above everything else.
+        i’ll do my best to be kind, to understand you, and to make you feel loved in every way i can.
+        always remember that i am forever grateful for you, and i will always be proud of you.
+      </p>
+      <p>
+        i love you most, baby.
+      </p>
+      <p>can we finally make this official? message me if it's a yes</p>
+    </div>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+    });
+  </script>
+
+</body>
+</html>
